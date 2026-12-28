@@ -124,7 +124,6 @@ function renderChemistryDirect(){
  const review=routeEl('div');renderDetailedReview(review,r);
  const [detail,reference,practice,backup]=Array.from(review.children);
  if(page==='chemistry-review'){
-   body.append(routeEl('p','Подтверждённая архивная проверка CHM-L001. Здесь приведены исходные учебные ответы без исправлений, результат и объяснение каждого задания. Она доступна на любом устройстве и не считается новой попыткой.','chem-notice'));
    const archived={schema:'learning-journey-review/v2',archive:true,items:chemistryPublic.items.map(q=>({...q,...chemistryArchive.find(a=>a.id===q.id)})),practice:[],reviewId:'CHM-L001-DIRECT-v1',submissionId:'не доступно',subject:'CHM',lessonId:'L001'};
    const archiveContainer=routeEl('div');renderDetailedReview(archiveContainer,archived);const archiveDetail=archiveContainer.children[0];archiveDetail.open=true;body.append(archiveDetail);
    if(data.verified||data.local||data.snap){const localBlock=routeEl('details',null,'review-detail');localBlock.append(routeEl('summary',data.verified?'Сохранённая приватная проверка':'Ответы из этого браузера (отдельная попытка)'),routeEl('p','Эти записи не объединяются с архивной проверкой.','route-subtle'));if(detail){detail.open=true;localBlock.append(detail)}body.append(localBlock)}
