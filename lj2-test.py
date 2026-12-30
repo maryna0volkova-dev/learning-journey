@@ -1,7 +1,7 @@
 """Run: start HTTP server in repo root on port 8765, python lj2-test.py."""
 import json, os, tempfile
 from playwright.sync_api import sync_playwright
-URL="http://127.0.0.1:8765/lj2-prototype.html"
+URL=os.environ.get("LJ2_TEST_URL","http://127.0.0.1:8765/")
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM","/usr/bin/chromium"),args=["--no-sandbox"])
     errors=[]
@@ -14,6 +14,18 @@ with sync_playwright() as p:
             page.wait_for_selector("h1")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(width,route)
         context.close()
+    phy=browser.new_context(viewport={"width":320,"height":800})
+    page=phy.new_page()
+    page.goto(URL+"#lesson/DEMO-PHY-01")
+    page.get_by_role("button", name="Начать", exact=True).click()
+    assert page.locator(".formula-equation").is_visible()
+    assert page.locator(".speed-segment").count()==4
+    page.get_by_role("slider",name="Время движения в секундах").fill("5")
+    assert page.locator(".speed-segment").count()==5
+    assert "4 м/с" in page.locator(".speed-calc").inner_text()
+    assert page.locator("dialog").count()==0
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    phy.close()
     ctx=browser.new_context(viewport={"width":375,"height":800},accept_downloads=True)
     page=ctx.new_page()
     page.on("pageerror",lambda e: errors.append(str(e)))
@@ -24,9 +36,9 @@ with sync_playwright() as p:
     assert page.get_by_role("radio",name="Название элемента").is_checked()
     page.get_by_text("Массу тела",exact=True).click()
     page.get_by_role("button",name="Далее",exact=True).click()
-    page.get_by_role("button",name="Развернуть",exact=True).click()
-    assert page.locator("dialog").is_visible()
-    page.get_by_role("button",name="Закрыть",exact=True).click()
+    assert page.locator(".figure").is_visible()
+    assert page.locator("dialog").count()==0
+    assert page.get_by_role("button",name="Развернуть",exact=True).count()==0
     page.get_by_role("button",name="Далее",exact=True).click()
     page.get_by_role("button",name="Подсказка",exact=True).click()
     page.get_by_role("radio",name="2",exact=True).check()
