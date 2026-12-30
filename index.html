@@ -65,6 +65,35 @@ const scheduleDays={'2026-12-29':[
 {id:'rus-lesson',kind:'RUS',subject:'Русский язык',title:'Первый урок · RUS-L001',desc:'Пройди урок по частям речи и грамматической основе. Передай отчёт после завершения.',href:'#russian',action:'Открыть урок'},
 {id:'bel-diagnostic',kind:'BEL',subject:'Белорусский язык',title:'Диагностика · BEL-D01',desc:'Выполни тестировочное задание самостоятельно и передай отчёт.',href:'#belarusian',action:'Открыть диагностику'},
 {id:'mat-materials',kind:'MAT',subject:'Математика',title:'Подготовить материалы',desc:'Сфотографируй учебник и страницу, где вы остановились в школе. Напиши сестре последнюю тему и номер параграфа, если он есть.'}
+],
+"2026-12-30":[
+  {
+    "id": "chm-l002",
+    "kind": "CHM",
+    "subject": "Химия · 10:00 · 38 мин",
+    "title": "Урок 2 · От атома к химическому элементу",
+    "desc": "Пройди урок, если ещё не выполняла его. Конспект и E03 — в тетради. Отправь отчёт и фото. Если урок уже завершён, только отправь отчёт, не повторяй его. После — перерыв 15–17 минут.",
+    "href": "#chemistry-l002",
+    "action": "Открыть урок 2"
+  },
+  {
+    "id": "alg-d01",
+    "kind": "ALG",
+    "subject": "Алгебра · 10:55 · до 35 мин",
+    "title": "Первичная диагностика",
+    "desc": "Выполняй самостоятельно, вычисления и развёрнутые решения — в тетради. Если не знаешь ответ, так и отметь. Не трать больше 35 минут. Отправь JSON и фото тетради.",
+    "href": "#algebra",
+    "action": "Открыть алгебру"
+  },
+  {
+    "id": "rus-l001-revision",
+    "kind": "RUS",
+    "subject": "Русский язык · 11:45 · 15–20 мин (если готов файл)",
+    "title": "Закрепление первого урока",
+    "desc": "После перерыва прочитай проверку и выполни три новых задания, если получила файл преподавателя. Файл можно открыть ниже, в разделе «Файл от преподавателя». Если файла нет или устала, отложи до следующего дня. Новый урок сегодня не проходи.",
+    "href": "#russian-revision",
+    "action": "Открыть закрепление"
+  }
 ]};
 function scheduleToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Minsk',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-')}
 const scheduleKey='learning-journey:schedule:v1';let scheduleDate=scheduleToday(),scheduleMarks={};try{const saved=JSON.parse(localStorage.getItem(scheduleKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))scheduleMarks=saved}catch(e){}
