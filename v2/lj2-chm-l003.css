@@ -1,0 +1,45 @@
+/* CHM-L003 — scoped layout for teacher's original tables and formula cards. */
+.chm-l003-visual{margin:16px 0;max-width:100%;min-width:0}
+.chm-l003-visual figcaption{font-weight:750;margin:0 0 8px;line-height:1.35}
+.chm-l003-visual table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px}
+.chm-l003-visual th,.chm-l003-visual td{padding:9px 6px;vertical-align:middle;overflow-wrap:anywhere;border:1px solid var(--line);text-align:left}
+.chm-l003-visual th{background:var(--soft);font-weight:700}
+.chm-water th:nth-child(1){width:23%}.chm-water th:nth-child(2){width:53%}.chm-water th:nth-child(3),.chm-water th:nth-child(4){width:12%}
+.chm-molecule-set{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center}
+.chm-molecule{display:inline-flex;align-items:center;gap:0;white-space:nowrap;max-width:100%}
+.chm-atom{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;font-weight:700;font-size:14px;line-height:1;color:#143a53;background:#d7edf7;border:1px solid #6e9db5}
+.chm-o{color:#7b2731;background:#f9dbe0;border-color:#c68690}
+.chm-bond{width:8px;min-width:4px;height:2px;background:#78757a}
+.chm-model-note,.chm-source{font-size:14px;color:var(--muted);margin:8px 0}
+.chm-element{color:#13604a;font-weight:700}.chm-oxygen{color:#982f3f;font-weight:700}
+.chm-oxide td:nth-child(2),.chm-oxide td:nth-child(3){position:relative}
+.chm-oxide td:nth-child(2)::before,.chm-oxide td:nth-child(3)::before{content:"→";position:absolute;left:-9px;top:50%;transform:translateY(-50%);background:#fff;font-weight:700;color:var(--accent)}
+.chm-mr td:last-child{background:#e5f1fc;color:#234e77;font-weight:700}
+.chm-M td:last-child{background:#e5f3e7;color:#235d32;font-weight:700}
+.chm-n td:last-child{background:#f9e9d8;color:#77421d;font-weight:700}
+.chm-half{display:grid;grid-template-columns:1fr 1fr;border:1px solid #98602e;border-radius:5px;overflow:hidden;margin-top:8px;min-height:26px;color:#56300f;font-size:14px}
+.chm-half span:first-child{background:#e8bc83;text-align:center;border-right:1px solid #98602e}
+.chm-half-label{text-align:center;font-size:14px}
+.chm-l003-formula{background:var(--soft);border-radius:11px;padding:12px;margin:12px 0;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
+.panel:has(.chm-l003-visual)>p,.archive-theory:has(.chm-l003-visual)>p,.panel:has(.chm-l003-visual) details p,.archive-theory:has(.chm-l003-visual) details p{white-space:pre-line}
+@media(max-width:440px){
+ .chm-l003-visual table{font-size:14px}
+ .chm-l003-visual th,.chm-l003-visual td{padding:7px 4px}
+ .chm-mass table,.chm-mass tbody,.chm-mass tr,.chm-mass td{display:block;width:100%}
+ .chm-mass thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .chm-mass tr{margin-bottom:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+ .chm-mass td{border:0;border-bottom:1px solid var(--line);padding:8px}
+ .chm-mass td:last-child{border-bottom:0}
+ .chm-mass td::before{content:attr(data-label);display:block;font-weight:700;font-size:14px;color:var(--ink);margin-bottom:2px}
+ .chm-half{max-width:180px}.chm-half-label{max-width:180px}
+}
+/* Narrow screens: preserve the entire oxide comparison as a labelled vertical flow. */
+@media(max-width:440px){
+ .chm-oxide table,.chm-oxide tbody,.chm-oxide tr,.chm-oxide td{display:block;width:100%}
+ .chm-oxide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .chm-oxide tr{margin-bottom:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+ .chm-oxide td{border:0;border-bottom:1px solid var(--line);padding:8px;position:relative}
+ .chm-oxide td:last-child{border-bottom:0}
+ .chm-oxide td::after{content:attr(data-label);display:block;position:static;font-weight:600;font-size:14px;color:var(--muted)}
+ .chm-oxide td:nth-child(2)::before,.chm-oxide td:nth-child(3)::before{content:"↓";position:static;transform:none;display:inline;margin-right:8px;background:transparent}
+}
